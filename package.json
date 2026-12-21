@@ -1,0 +1,23 @@
+{
+  "name": "mellanby",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kostenloses, quelloffenes und lokales Gesundheitstagebuch",
+  "workspaces": [
+    "apps/mobile",
+    "packages/core"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npm -w @mellanby/mobile run start",
+    "android": "npm -w @mellanby/mobile run android",
+    "ios": "npm -w @mellanby/mobile run ios",
+    "test": "node --test tests/*.test.ts tests/*.test.mjs",
+    "typecheck": "npm -w @mellanby/mobile run typecheck",
+    "doctor": "npm -w @mellanby/mobile run doctor"
+  },
+  "type": "module",
+  "license": "MPL-2.0"
+}

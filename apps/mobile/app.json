@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "mellanby",
+    "slug": "mellanby",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.mellanby.app",
+      "config": {
+        "usesNonExemptEncryption": true
+      }
+    },
+    "android": {
+      "package": "org.mellanby.app",
+      "allowBackup": false,
+      "versionCode": 1
+    },
+    "plugins": [
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true,
+          "faceIDPermission": "mellanby benötigt Face ID, um deine lokalen Daten zu entsperren."
+        }
+      ]
+    ],
+    "updates": {
+      "enabled": false
+    }
+  }
+}

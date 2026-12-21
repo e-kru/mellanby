@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>mellanby – Classic Bildmarke</title>
+  <rect width="128" height="128" rx="29" fill="#F5E7A8"/>
+  <path d="M22 84V52c0-22 35-30 42-1 7-29 42-21 42 1v32H90V56c0-13-19-13-19 0v28H57V56c0-13-19-13-19 0v28z" fill="#4059AD"/>
+  <circle cx="64" cy="27" r="5" fill="#4059AD"/>
+</svg>

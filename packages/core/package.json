@@ -1,0 +1,13 @@
+{
+  "name": "@mellanby/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "description": "Pure TypeScript domain logic for the local-first mellanby health diary",
+  "license": "MPL-2.0"
+}

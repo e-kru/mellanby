@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="mellanby ist ein Open-Source-Projekt für ein kostenloses, persönliches Gesundheitstagebuch.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>mellanby · Mein Gesundheitstagebuch</title>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="masthead">
+    <a class="wordmark" href="#main" aria-label="mellanby Startseite"><img src="icon.svg" alt="" width="34" height="34"><span>mellanby</span></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#praxis">Für Praxen</a>
+      <a href="#schutz">Datenschutz</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Dein persönliches Tagebuch</p>
+        <h1 id="headline">Gesundheit.<br>In deinem Tempo.</h1>
+        <p class="intro">Gewicht, Blutdruck und deine alltäglichen Gewohnheiten an einem Ort festhalten. Selbstbestimmt, ohne Wertung und ohne verpflichtendes Online-Konto – so ist mellanby gedacht.</p>
+        <a class="button" href="#download">Zum Entwicklungsstand <span aria-hidden="true">→</span></a>
+        <p class="quiet">Kostenloses Open-Source-Projekt · In Entwicklung</p>
+      </div>
+      <div class="hero-visual">
+        <div class="decor decor-one" aria-hidden="true"></div>
+        <div class="decor decor-two" aria-hidden="true"></div>
+        <figure class="phone-figure">
+          <div class="phone" aria-label="Schematische Ansicht des Gesundheitstagebuchs mit erfundenen Daten">
+            <div class="phone-top"><strong>mellanby</strong><span>DEIN TAG</span></div>
+            <div class="phone-inner">
+              <p>Montag, 21. Dezember</p>
+              <h2>Guten Morgen.</h2>
+              <div class="weight-widget">
+                <small>Dein Gewicht</small><p class="number">82,4 <span>kg</span></p>
+                <svg viewBox="0 0 220 70" role="img" aria-label="Illustrativer Gewichtsverlauf mit synthetischen Messpunkten">
+                  <g stroke="#d3d9dc" stroke-width="1"><path d="M4 13H216M4 35H216M4 57H216"/></g>
+                  <path d="M4 17L35 25L66 21L100 40L132 35L165 46L214 53" fill="none" stroke="#4059ad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g fill="#4059ad"><circle cx="4" cy="17" r="3"/><circle cx="35" cy="25" r="3"/><circle cx="66" cy="21" r="3"/><circle cx="100" cy="40" r="3"/><circle cx="132" cy="35" r="3"/><circle cx="165" cy="46" r="3"/><circle cx="214" cy="53" r="4"/></g>
+                </svg>
+                <div class="axis"><span>30. Nov.</span><span>21. Dez.</span></div>
+              </div>
+              <div class="metric-row"><div class="metric blue"><span>Blutdruck</span><strong>126/81</strong><small>mmHg</small></div><div class="metric green"><span>Bewegung</span><strong>24</strong><small>Minuten</small></div></div>
+              <div class="metric note"><span>Mahlzeiten</span><strong>2 Einträge heute</strong></div>
+            </div>
+          </div>
+          <figcaption>Illustrative Ansicht · synthetische Daten</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="funktionen" class="section feature-section" aria-labelledby="features-title">
+      <div class="section-heading"><h2 id="features-title">Was du festhalten kannst</h2><p>mellanby soll dir einen ruhigen Ort für deine eigenen Aufzeichnungen geben, keine Bewertung deiner Gesundheit.</p></div>
+      <div class="grid">
+        <article class="feature"><div class="glyph lavender" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 31h30M8 26l8-8 7 3 10-12"/><circle cx="8" cy="26" r="1.5"/><circle cx="16" cy="18" r="1.5"/><circle cx="23" cy="21" r="1.5"/><circle cx="33" cy="9" r="1.5"/></svg></div><h3>Gewicht</h3><p>Messwerte dokumentieren und ihre Entwicklung nachvollziehen.</p></article>
+        <article class="feature"><div class="glyph sky" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="28" rx="6"/><path d="M13 14h14M13 21h7M13 27h11"/></svg></div><h3>Blutdruck</h3><p>Oberen und unteren Messwert, Puls und Zeitpunkt notieren. Die App misst nicht selbst.</p></article>
+        <article class="feature"><div class="glyph yellow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 22h28c0 8-6 13-14 13S6 30 6 22ZM11 17c0-5 4-9 9-9M20 17c0-7 5-11 11-11"/></svg></div><h3>Ernährung & Alltag</h3><p>Mahlzeiten, Getränke, Bewegung und persönliche Gewohnheiten dokumentieren.</p></article>
+      </div>
+    </section>
+    <section id="praxis" class="section practice-section" aria-labelledby="practice-title">
+      <div>
+        <p class="eyebrow">Für Arztpraxen</p>
+        <h2 id="practice-title">Ein Protokoll für dein nächstes Gespräch.</h2>
+        <p>Patientinnen und Patienten sollen selbst entscheiden, welche dokumentierten Werte sie zum Gespräch mitbringen. Dafür ist ein lokal erstellter Bericht vorgesehen; außerdem gibt es eine Papieralternative.</p>
+        <p>Keine Provisionen, kein verpflichtendes Praxiskonto und keine automatische Übertragung sind Teil des Konzepts. Die medizinische und berufsrechtliche Prüfung vor Praxiseinsatz steht aus.</p>
+      </div>
+      <div class="materials">
+        <h3>Materialien</h3>
+        <a href="materials/praxis-info.pdf"><span>Information für Praxen</span><small>A4 · PDF-Entwurf ↗</small></a>
+        <a href="materials/patienten-info.pdf"><span>Information für Patienten</span><small>A4 · PDF-Entwurf ↗</small></a>
+        <a href="materials/infokarte.pdf"><span>Informationskarte</span><small>A6 · PDF-Entwurf ↗</small></a>
+        <a href="materials/papierprotokoll.pdf"><span>Leeres Papierprotokoll</span><small>A4 · PDF ↗</small></a>
+        <a href="materials/beispielbericht.html"><span>Beispiel eines Gesundheitsprotokolls</span><small>HTML · Demo ↗</small></a>
+        <a href="materials/beispielbericht.pdf"><span>Beispielbericht als PDF</span><small>A4 · Demo ↗</small></a>
+      </div>
+    </section>
+    <section id="schutz" class="section privacy-section" aria-labelledby="privacy-title">
+      <div class="section-heading"><h2 id="privacy-title">Deine Angaben gehören dir.</h2><p>Datensparsamkeit ist das Ziel der Architektur. Ein öffentlicher Test und eine externe Sicherheitsprüfung stehen noch aus.</p></div>
+      <div class="grid compact">
+        <article><h3>Offline gedacht</h3><p>Kernfunktionen sollen auf deinem Gerät ohne Internetverbindung nutzbar sein.</p></article>
+        <article><h3>Lokaler Schutz</h3><p>Verschlüsselte Speicherung und lokale Entsperrung sind vorgesehen.</p></article>
+        <article><h3>Bewusste Weitergabe</h3><p>Du sollst selbst auswählen, was in einen Bericht kommt. Eine exportierte Datei kann außerhalb der App ungeschützt sein.</p></article>
+      </div>
+      <p class="deletion">Beim Verlust, Zurücksetzen oder Defekt des Gerätes können lokale Einträge verloren gehen. Verwende vor dem geprüften Release keine echten persönlichen Gesundheitsdaten.</p>
+    </section>
+    <section id="download" class="download-section">
+      <div><h2>In Entwicklung.</h2><p>mellanby ist derzeit kein freigegebener öffentlicher App-Release. Downloadlinks werden erst veröffentlicht, wenn die entsprechenden Android- und iOS-Versionen tatsächlich verfügbar und geprüft sind.</p></div>
+      <div class="download-status"><strong>Android</strong><span>Noch nicht verfügbar</span></div>
+      <div class="download-status"><strong>iOS</strong><span>Noch nicht verfügbar</span></div>
+    </section>
+    <section id="faq" class="section faq">
+      <h2>Häufige Fragen</h2>
+      <details><summary>Ist das eine App auf Rezept?</summary><p>Nein. Eine DiGA-Listung oder Medizinprodukt-Zertifizierung wird nicht beansprucht. mellanby ist als freiwilliges persönliches Dokumentationswerkzeug vorgesehen. Ob eine spätere Version regulatorische Anforderungen erfüllt, muss anhand ihrer tatsächlichen Zweckbestimmung und Funktionen geprüft werden.</p></details>
+      <details><summary>Kann die App eine Behandlung ersetzen?</summary><p>Nein. Sie ist nicht zur Diagnose, Therapieentscheidung, Notfallüberwachung oder Anpassung von Medikamenten gedacht.</p></details>
+      <details><summary>Wie installiere ich die App?</summary><p>Geprüfte Installationsanleitungen für Android und iOS werden hier gemeinsam mit den tatsächlichen Downloadmöglichkeiten ergänzt. Bis dahin steht das Papierprotokoll zur Verfügung.</p></details>
+      <details><summary>Wie kann ich Ideen teilen?</summary><p>Eine öffentliche Projekt- und Feedbackadresse wird nach Einrichtung ergänzt. Veröffentliche dort niemals persönliche Daten, medizinische Angaben oder Screenshots deines Tagebuchs.</p></details>
+      <details><summary>Was bedeutet Open Source?</summary><p>Der Quellcode soll öffentlich einsehbar, prüfbar und im Rahmen der gewählten Open-Source-Lizenz weiterentwickelbar sein. Ein öffentliches Repository ist noch nicht bestätigt.</p></details>
+      <details><summary>Verwendet diese Website Tracking?</summary><p>Diese statische Seite verwendet keine Analysewerkzeuge, Werbedienste, Cookies oder extern geladenen Schriftarten. Bei späterem Hosting können technische Verbindungsdaten beim jeweiligen Anbieter anfallen; die entsprechenden Anbieter- und Datenschutzhinweise müssen dann ergänzt werden.</p></details>
+    </section>
+  </main>
+  <footer class="footer"><div><strong>mellanby</strong><p>Jeden Tag ein bisschen mehr für dich.</p></div><div><a href="#faq">FAQ</a><a href="#schutz">Datenschutz & Sicherheit</a><a href="#download">Open Source & Download</a></div><p>Projektwebsite · Entwicklungsstand · Keine medizinische Beratung.</p></footer>
+</body>
+</html>
