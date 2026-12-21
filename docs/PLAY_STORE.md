@@ -42,3 +42,18 @@ Official references checked 21 December 2026:
 - https://support.google.com/googleplay/android-developer/answer/14738291
 - https://support.google.com/googleplay/android-developer/answer/9842756
 - https://docs.expo.dev/versions/latest/
+
+## 5. Prepared graphics & local upload signing
+
+- `apps/mobile/assets/icon.png` and `adaptive-foreground.png` are the original brand rasterized for the Expo launcher setup. `design/store/play-icon.png` (512×512) and `play-feature.png` (1024×500) are ready for a draft listing. Store screenshots must still come from a tested real Android build.
+- `design/render-store-assets.swift` reproduces these graphics on macOS; generated images are tracked.
+- The account owner should generate a private upload key in an operator-controlled secure folder, with the password stored in a password manager. From a normal interactive terminal (outside this repository), for example:
+
+  ```sh
+  umask 077
+  keytool -genkeypair -v -keystore /path/to/secure/mellanby-upload.p12 -storetype PKCS12 -alias mellanby-upload -keyalg RSA -keysize 2048 -validity 10000
+  ```
+
+  Use the actual operator identity for the certificate and keep protected backups. No keystore or password should be committed or sent to the public runner.
+- Once a **genuinely unsigned** release AAB has been generated and validated, use `scripts/sign-play-bundle.sh /path/unsigned.aab /path/to/secure/mellanby-upload.p12 mellanby-upload /path/signed.aab`. This prompts interactively and verifies the signature. The initial CI compilation artifact may be debug-signed; do **not** upload it or attempt to add a second signer. Generate an unsigned release bundle with the validated native Gradle configuration (no debug signing config applied to the release build), then sign locally.
+- The Play Console workflow starts with the account registration, identity and device verification. After creating the free app, configure Play App Signing, upload the signed AAB to the internal track, add only authorized testers, and send its private opt-in link. A public Play Store release is a separate later review.

@@ -15,7 +15,11 @@
     "android": {
       "package": "org.mellanby.app",
       "allowBackup": false,
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "backgroundColor": "#F5E7A8"
+      }
     },
     "plugins": [
       [
@@ -34,6 +38,7 @@
     ],
     "updates": {
       "enabled": false
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
