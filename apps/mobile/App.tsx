@@ -40,7 +40,7 @@ function Diary(){
   const session=useRef<DataStore|null>(null);
   const revision=useRef(0);
   const appState=useRef(AppState.currentState);
-  const scroll=useRef<ScrollView>(null);
+  const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   function changeMode(value:Mode){modeRef.current=value;setMode(value);}
   function clear(){
@@ -164,7 +164,7 @@ function Diary(){
     ]);
   }
   return <SafeAreaView style={styles.safe} edges={['top','left','right','bottom']}>
-    <StatusBar barStyle="dark-content" backgroundColor={color.background}/>
+    <StatusBar barStyle="dark-content"/>
     <View style={styles.header}>
       <Text accessibilityRole="header" style={styles.brand}>mellanby<Text style={{color:color.primary}}>.</Text></Text>
       {mode!=='locked'?<Pressable accessibilityRole="button" accessibilityLabel="Einstellungen" onPress={()=>navigate('settings')} style={styles.settings}><Text style={styles.settingLabel}>Einstellungen</Text></Pressable>:null}
