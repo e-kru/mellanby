@@ -59,11 +59,35 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: 'false'
-      - name: Ensure Android 37 compilation platform
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Ensure Android 37.0 compilation platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -f "$sdk_root/platforms/android-37.0/android.jar"
+          # Older tooling still resolves android-37 without the minor version.
+          if [[ ! -e "$sdk_root/platforms/android-37" ]]; then
+            ln -s android-37.0 "$sdk_root/platforms/android-37"
+          fi
       - name: Compile non-production test APK
         working-directory: apps/mobile/android
         run: ./gradlew :app:assembleRelease --no-daemon
+      - name: Verify installable test APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          apks=(apps/mobile/android/app/build/outputs/apk/release/*.apk)
+          [[ ${#apks[@]} == 1 && -f "${apks[0]}" ]]
+          "$sdk_root/build-tools/37.0.0/apksigner" verify --print-certs "${apks[0]}"
+      - name: Upload signed test APK (not Play-ready)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mellanby-android-test-APK
+          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 7
       - name: Build unsigned App Bundle (for local signing only)
         working-directory: apps/mobile/android
         shell: bash
@@ -95,13 +119,12 @@ jobs:
       - name: Upload compilation outputs (not Play-ready)
         uses: actions/upload-artifact@v4
         with:
-          name: mellanby-android-compilation-test-NOT-FOR-PLAY
+          name: mellanby-android-unsigned-AAB-NOT-FOR-PLAY
           path: |
-            apps/mobile/android/app/build/outputs/apk/release/*.apk
             dist/mellanby-unsigned.aab
             package-lock.json
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 7
   ios:
     name: iOS Simulator (unsigned test)
     runs-on: xcode-27
