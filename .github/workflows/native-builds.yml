@@ -13,7 +13,7 @@ env:
   EXPO_NO_TELEMETRY: '1'
 jobs:
   android:
-    name: Android APK and AAB (non-store test)
+    name: Android test APK and unsigned AAB
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -35,18 +35,70 @@ jobs:
       - name: Generate the Android project with SQLCipher config
         working-directory: apps/mobile
         run: npx expo prebuild --platform android --no-install
+      - name: Locate Android SDK command-line tools
+        id: android-sdk
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="$(command -v sdkmanager || true)"
+          if [[ -z "$sdkmanager" ]]; then
+            for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /usr/local/lib/android/sdk "$HOME/.android/sdk"; do
+              [[ -n "$root" && -d "$root/cmdline-tools" ]] || continue
+              sdkmanager="$(find "$root/cmdline-tools" -type f -path '*/bin/sdkmanager' -print -quit)"
+              [[ -z "$sdkmanager" ]] || break
+            done
+          fi
+          if [[ -n "$sdkmanager" && -x "$sdkmanager" ]]; then
+            echo "$(dirname "$sdkmanager")" >> "$GITHUB_PATH"
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'found=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up Android SDK tools if missing
+        if: steps.android-sdk.outputs.found != 'true'
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: 'false'
       - name: Ensure Android 37 compilation platform
-        run: sdkmanager "platforms;android-37"
-      - name: Compile non-production APK and AAB
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Compile non-production test APK
         working-directory: apps/mobile/android
-        run: ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
+        run: ./gradlew :app:assembleRelease --no-daemon
+      - name: Build unsigned App Bundle (for local signing only)
+        working-directory: apps/mobile/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/unsigned-release.init.gradle" <<'GRADLE'
+          allprojects { project ->
+              project.plugins.withId('com.android.application') {
+                  if (project.path == ':app') {
+                      project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                          dsl.buildTypes.getByName('release').signingConfig = null
+                      }
+                  }
+              }
+          }
+          GRADLE
+          ./gradlew --init-script "$RUNNER_TEMP/unsigned-release.init.gradle" :app:bundleRelease --no-daemon
+          bundles=(app/build/outputs/bundle/release/*.aab)
+          [[ ${#bundles[@]} == 1 && -f "${bundles[0]}" ]]
+          unzip -tq "${bundles[0]}"
+          listing=$(unzip -Z1 "${bundles[0]}")
+          if grep -Ei '^META-INF/[^/]+\.(SF|RSA|DSA|EC)$' <<< "$listing"; then
+            echo 'Unexpected signature: AAB must be unsigned.' >&2
+            exit 1
+          fi
+          grep -Fx 'base/manifest/AndroidManifest.xml' <<< "$listing" >/dev/null
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "${bundles[0]}" "$GITHUB_WORKSPACE/dist/mellanby-unsigned.aab"
       - name: Upload compilation outputs (not Play-ready)
         uses: actions/upload-artifact@v4
         with:
           name: mellanby-android-compilation-test-NOT-FOR-PLAY
           path: |
             apps/mobile/android/app/build/outputs/apk/release/*.apk
-            apps/mobile/android/app/build/outputs/bundle/release/*.aab
+            dist/mellanby-unsigned.aab
             package-lock.json
           if-no-files-found: error
           retention-days: 3
